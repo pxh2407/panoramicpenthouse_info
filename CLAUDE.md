@@ -8,7 +8,7 @@ App web statica per gli ospiti dell'Attico Panoramico di Milazzo, consultata **s
 - La **vecchia app** è salvata: cartella `CLAUDE\ATTICO PER INTERNO - BACKUP vecchia app 2026-10-06` + segnalibro git `vecchia-app-2026-10-06` (per ripristinarla: `git checkout vecchia-app-2026-10-06 -- index.html app.js style.css termostato.html`).
 
 ## File
-- `testi.js` — **TUTTI i contenuti**, in 5 lingue (it/en/de/fr/es): etichette (UI), calendario rifiuti, guida della casa, chiavi, dintorni, cose da fare, numeri. Per correggere un testo si tocca solo qui, in tutte e 5 le lingue.
+- `testi.js` — **TUTTI i contenuti**, in 6 lingue (it/en/de/fr/es/hu; **ungherese aggiunto il 2026-12-29**, forma di cortesia plurale "Önök"): etichette (UI), calendario rifiuti, guida della casa, chiavi, dintorni, cose da fare, numeri. Per correggere un testo si tocca solo qui, in tutte e 6 le lingue.
 - `app.js` — solo il funzionamento (disegna le pagine da testi.js).
 - `index.html`, `style.css`, `manifest.json`, `termostato.html` (simulatore, it/en con `?lang=en`, pulsante dorato "←"), `images/`.
 - Cache busting `?v=N` in index.html: incrementarlo a ogni modifica.
@@ -45,7 +45,7 @@ App web statica per gli ospiti dell'Attico Panoramico di Milazzo, consultata **s
 
 ## Solo telefono
 - Foto sempre a tutta larghezza, una sotto l'altra, mai tagliate (`.foto-in`, `object-fit: contain`); niente gallerie a scorrimento laterale.
-- Dove una scheda ha più foto, ognuna sta DENTRO il testo (in `corpo`, 5 lingue) sopra la frase che descrive: rifiuti, luce veranda, videoproiettore.
+- Dove una scheda ha più foto, ognuna sta DENTRO il testo (in `corpo`, 6 lingue) sopra la frase che descrive: rifiuti, luce veranda, videoproiettore.
 - Luce veranda: `Luce-Veranda1.jpg` = cucina ("VERANDA LIGHT SWITCH"), `Luci-Veranda2.jpg` = bagno (accanto a "ACQUA CALDA").
 - Chiavi: `images/Chiavi.jpg` con numeri 1-6 in tondi blu grandi; nell'elenco numeri in tondi blu.
 
@@ -58,12 +58,13 @@ App web statica per gli ospiti dell'Attico Panoramico di Milazzo, consultata **s
 - Copia prima del cambio: cartella `ATTICO PER INTERNO - BACKUP prima delle icone 2026-10-06` + tag `prima-delle-icone-2026-10-06`.
 
 ## Link esterni nella lingua dell'ospite (2026-10-22)
-- REGOLA: ogni link esterno a un sito multilingue apre la versione nella lingua dell'ospite, e i tour si aprono DIRETTAMENTE (senza pagine intermedie). In testi.js `url` può essere una stringa oppure `{ it, en, de, fr, es }`; la funzione `urlLingua()` in app.js sceglie la lingua, e se manca usa `en`. Mettere una lingua SOLO dopo aver verificato che la pagina sia davvero tradotta.
+- REGOLA: ogni link esterno a un sito multilingue apre la versione nella lingua dell'ospite, e i tour si aprono DIRETTAMENTE (senza pagine intermedie). In testi.js `url` può essere una stringa oppure `{ it, en, de, fr, es, hu }`; la funzione `urlLingua()` in app.js sceglie la lingua, e se manca usa `en`. Mettere una lingua SOLO dopo aver verificato che la pagina sia davvero tradotta.
+- Ungherese (2026-12-29): solo Airbnb (`airbnb.hu`, verificato). `tripadvisor.co.hu` rimanda al sito inglese; per gli altri siti la versione hu non è stata verificata: si apre l'inglese. Simulatore del termostato: in inglese anche per hu (il pulsante lo dice).
 - Verificati: Airbnb (.it/.com/.de/.fr/.es), Tripadvisor (stessi domini), Navisal (EN/DE/FR/ES), Clarissa (en/fr/es), Viamar (en/fr), Sicilia Antica (en/fr: le pagine de/es hanno testi in francese), MilazzoForYou (en), sicilia.info (en/fr/es). Solo italiano: Tarnav, Inshare, farmacie di turno. Solo inglese: dotsonmaps.
 - Indicazioni Google Maps: `&hl=` + lingua.
 
 ## Tour virtuali (2026-10-22)
-- In un luogo di DINTORNI, `tour: { url, testo, icona }` aggiunge nella scheda un pulsante verso il tour (nuova scheda del browser); `testo` = chiave UI in 5 lingue.
+- In un luogo di DINTORNI, `tour: { url, testo, icona }` aggiunge nella scheda un pulsante verso il tour (nuova scheda del browser); `testo` = chiave UI in 6 lingue.
 - Castello: il visore Tourmake si apre direttamente: `tourmake.net/it/tour/a0d252477faa651f99075e4b607538c6` in italiano, `/en/` nelle altre lingue (de/fr/es esistono ma mostrano i testi in italiano). Prima era la pagina `innovame.it/castellomilazzo/`, che lo contiene. MuMa – Museo del Mare (in "Da vedere", nel Castello, pos da OpenStreetMap, senza foto: non ne abbiamo una vera): tour 3D Matterport (verificati). Il pulsante apre DIRETTAMENTE il visore, senza passare dalla pagina del museo (che ha un banner cookie e un secondo link): in italiano `my.matterport.com/show/?m=uHNcCxWxhFx&play=1` ("MuMa Museo del Mare Milazzo - ITA"), in en/de/fr/es `my.matterport.com/show/?m=vLiSfTfMBqh&play=1` ("MuMa Milazzo Sea Museum - ENG"). Per questo `tour.url` può essere `{ it, en }`. Pagine del museo: `mumamilazzo.com/tour-3d-del-museo/` e `/en/3d-tour-of-museum/`.
 - Eolie: `eoliesicilia.it` SCARTATO (certificato HTTPS non valido, il telefono mostra un avviso); nessuna alternativa affidabile trovata, quindi nessun pulsante.
 - Copia prima del cambio: cartella `ATTICO PER INTERNO - BACKUP prima dei tour virtuali 2026-10-22` + tag `prima-dei-tour-virtuali-2026-10-22`.
