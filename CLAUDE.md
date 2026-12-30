@@ -26,6 +26,7 @@ App web statica per gli ospiti dell'Attico Panoramico di Milazzo, consultata **s
 
 ## Dati aggiornati
 - Pulizia professionale **€ 70 a intervento** (2026-07-18).
+- Imposta di soggiorno (2026-12-30, dati forniti dall'utente): **€ 1,00** dal 15 giugno al 15 settembre, **€ 0,80** dal 16 settembre al 14 giugno, per ospite e per notte, massimo 5 notti; esenti sotto i 13 anni. Prima la guida diceva sempre 1 €. ⚠️ Se cambia, aggiornare anche il registro prenotazioni sul PC (Impostazioni).
 - Calendario rifiuti (2026-09-26): Dom umido · Lun indifferenziato · Mar carta · Mer umido · Gio plastica · Ven umido e vetro · Sab nessuna raccolta. Sta in `RIFIUTI_CALENDARIO` in testi.js (indice 0 = domenica). ⚠️ Se cambia, aggiornare SIA testi.js SIA le locandine PDF.
 
 ## Contatti con l'host: SOLO messaggi
